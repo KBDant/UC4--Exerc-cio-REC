@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gerenciador de Produtos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="card" aria-label="Gerenciador de produtos">
+    <h1>Cadastro de Produtos</h1>
+    <form id="produtoForm" aria-label="Formulário de cadastro" novalidate>
+      <div class="inputs">
+        <div class="field">
+          <input type="text" id="nome" placeholder="Nome do Produto" required aria-label="Nome do produto"/>
+          <div class="error" id="error-nome" aria-live="polite"></div>
+        </div>
+        <div class="field">
+          <input type="text" id="preco" placeholder="Preço " required aria-label="Preço do produto"/>
+          <div class="error" id="error-preco" aria-live="polite"></div>
+        </div>
+        <div class="field">
+          <input type="text" id="categoria" placeholder="Categoria" required aria-label="Categoria do produto"/>
+          <div class="error" id="error-categoria" aria-live="polite"></div>
+        </div>
+      </div>
+      <button type="submit">Cadastrar Produto</button>
+    </form>
+
+    <div class="lista">
+      <h2>Lista de Produtos</h2>
+      <div id="listaWrapper">
+        <div class="vazio" id="vazio">Nenhum produto cadastrado.</div>
+        <ul id="listaProdutos" aria-label="Produtos cadastrados"></ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

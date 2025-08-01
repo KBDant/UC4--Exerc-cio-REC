@@ -1,0 +1,242 @@
+:root {
+  --bg: #f0f4fa;
+  --card-bg: #ffffff;
+  --radius: 14px;
+  --shadow-soft: 0 20px 40px -10px rgba(0, 35, 102, 0.1);
+  --shadow-elevated: 0 12px 24px -4px rgba(0, 35, 102, 0.15);
+  --primary: #4f5bd5;
+  --primary-light: rgba(79, 91, 213, 0.1);
+  --text: #1f2d45;
+  --muted: #6f7e9c;
+  --error: #e74c3c;
+  --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  --input-border: #d9e2ef;
+  --badge-bg: #eef2fb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;
+  background: var(--bg);
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 16px;
+  color: var(--text);
+}
+
+.container, .card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 32px 28px;
+  width: 100%;
+  max-width: 560px;
+  box-shadow: var(--shadow-soft);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.9rem;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.3px;
+  position: relative;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--text);
+}
+
+form {
+  display: grid;
+  gap: 16px;
+}
+
+.inputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.field {
+  flex: 1 1 140px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+input {
+  padding: 14px 16px;
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+  background: #f9fbfd;
+  transition: var(--transition);
+  width: 100%;
+}
+
+input::placeholder {
+  color: var(--muted);
+}
+
+input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px var(--primary-light);
+  background: #fff;
+}
+
+button {
+  padding: 14px 18px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #6f5bd5 0%, #3d8ef7 100%);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+button:hover {
+  filter: brightness(1.05);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+.error {
+  margin-top: 6px;
+  font-size: 0.65rem;
+  color: var(--error);
+  min-height: 16px;
+  line-height: 1.1;
+}
+
+.lista {
+  margin-top: 4px;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+li {
+  background: #f5f8ff;
+  padding: 14px 16px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.95rem;
+  box-shadow: var(--shadow-elevated);
+  position: relative;
+  overflow: hidden;
+}
+
+.info {
+  flex: 1 1 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.info strong {
+  display: block;
+  font-size: 1rem;
+  margin-bottom: 2px;
+}
+
+.categoria-badge {
+  background: var(--badge-bg);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.65rem;
+  display: inline-block;
+  font-weight: 600;
+  color: #4f5bd5;
+  margin-top: 4px;
+  width: fit-content;
+}
+
+.remover {
+  background: transparent;
+  border: 2px solid #ff6b6b;
+  color: #ff6b6b;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.remover:hover {
+  background: #ff6b6b;
+  color: #fff;
+  border-color: #ff6b6b;
+}
+
+.vazio {
+  text-align: center;
+  font-style: italic;
+  color: var(--muted);
+  padding: 18px;
+  border: 2px dashed #d9e2ef;
+  border-radius: 12px;
+  margin-top: 6px;
+  background: #fff;
+}
+
+@media (max-width: 700px) {
+  .container, .card {
+    padding: 24px 18px;
+  }
+  h1 {
+    font-size: 1.6rem;
+  }
+  input {
+    padding: 12px 14px;
+    font-size: 0.95rem;
+  }
+  button {
+    font-size: 0.9rem;
+  }
+  li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .remover {
+    align-self: flex-end;
+    margin-top: 8px;
+  }
+}
